@@ -34,6 +34,7 @@
 const char  *DATA_DIR   = "../results/calibration_data_tts";  // folder with the *_pulse_events.root files
 const double ZOOM_NS    = 4.0;    // per-file plots: x range = first to last bin above 5% of the maximum, +/- this
 const double OVERLAY_NS = 14.0;   // overlay: x range +/- this many ns around each histogram's mean
+const double HV_PLOT_MIN = 1800; // leave out runs below this HV completely (plots and csv); 0 = use all
 
 // x range of a per-file plot: first to last bin above 5% of the maximum, +/- ZOOM_NS
 static void histRange(TH1D *h, double &lo, double &hi)
@@ -72,6 +73,7 @@ void extract_tts(const char *dir = DATA_DIR)
          runs.push_back({atof(n.c_str()), n});   // atof stops at the 'V': "2000V_..." -> 2000
    }
    std::sort(runs.begin(), runs.end(), [](const Run &a, const Run &b) { return a.hv < b.hv; });
+   runs.erase(std::remove_if(runs.begin(), runs.end(), [](const Run &r) { return r.hv < HV_PLOT_MIN; }), runs.end());
    if (runs.empty()) { printf("No *%s files in %s\n", ending.c_str(), dir); return; }
 
    gStyle->SetOptStat(0);
@@ -82,6 +84,8 @@ void extract_tts(const char *dir = DATA_DIR)
    fprintf(csv, "hv_V,pulses,mean_ns,std_dev_ns\n");
    printf("\n%-8s %8s %10s %10s\n", "HV (V)", "pulses", "mean (ns)", "std (ns)");
    bool first = true;
+   TH1D *hFirst = nullptr;   // first overlay histogram (sets the axes)
+   double oMax = 0;          // highest overlay bin, so no histogram runs off the top
 
    for (size_t i = 0; i < runs.size(); i++) {
       std::string path = d + "/" + runs[i].name;
@@ -99,7 +103,7 @@ void extract_tts(const char *dir = DATA_DIR)
       double lo, hi;
       histRange(h, lo, hi);
       h->GetXaxis()->SetRangeUser(lo, hi);
-      h->SetTitle(Form("TTS, %g V: time at 50%% of pulse height;edge time (ns);pulses", runs[i].hv));
+      h->SetTitle(Form("Time of arrival at 50%% of pulse height, %g V;time of arrival (ns);pulses", runs[i].hv));
       h->SetLineColor(kBlue + 1);
       h->Draw("hist");
       TLegend *le = new TLegend(0.52, 0.80, 0.90, 0.88);
@@ -110,14 +114,16 @@ void extract_tts(const char *dir = DATA_DIR)
 
       // ---- overlay: shifted so each histogram's mean is at 0, normalised ----
       int nb = (int)std::lround(2 * OVERLAY_NS / h->GetBinWidth(1));
-      TH1D *ho = new TH1D(Form("hO%zu", i), "TTS at each HV (shifted to the histogram mean, normalised);"
-                          "edge time - histogram mean (ns);fraction of pulses", nb, -OVERLAY_NS, OVERLAY_NS);
+      TH1D *ho = new TH1D(Form("hO%zu", i), "Time of arrival at 50% at each HV (shifted to mean, normalised);"
+                          "time of arrival - histogram mean (ns);fraction of pulses", nb, -OVERLAY_NS, OVERLAY_NS);
       ho->SetDirectory(nullptr);
       for (int b = 1; b <= h->GetNbinsX(); b++) ho->Fill(h->GetBinCenter(b) - m, h->GetBinContent(b));
       if (ho->Integral() > 0) ho->Scale(1.0 / ho->Integral());
       ho->SetLineColor(gStyle->GetColorPalette(i * (gStyle->GetNumberOfColors() - 1) / std::max<size_t>(1, runs.size() - 1)));
       ho->SetLineWidth(2);
       c2->cd();
+      oMax = std::max(oMax, ho->GetMaximum());
+      if (first) hFirst = ho;
       ho->Draw(first ? "hist" : "hist same");
       first = false;
       leg2->AddEntry(ho, Form("%g V", runs[i].hv), "l");
@@ -128,6 +134,7 @@ void extract_tts(const char *dir = DATA_DIR)
    fclose(csv);
    if (first) return;                        // nothing was read
    c2->cd(); leg2->Draw();
+   hFirst->SetMaximum(1.1 * oMax);
    saveLogAndLinear(c2, outDir, "tts_overlay.png");
    printf("\nplots and csv -> %s\n", outDir.c_str());
 }

@@ -49,17 +49,19 @@ $N_\mathrm{pe}$ per muon is used as an estimate of the light yield, quoted per m
 
 ![Single-photoelectron pulse](images/report_spe_pulse.png)
 
-**Gain calibration.** Left: gain spectra at each supply voltage, normalised to unit area. Right: Polya mean gain against voltage with the power-law fit.
+**Gain calibration.** Polya mean gain against voltage with the power-law fit.
 
-<img src="images/gain_spectra.png" width="49%"> <img src="images/gain_vs_hv.png" width="49%">
+<img src="images/gain_vs_hv.png" width="100%">
 
 **Acceptance of the 10-inch PMT.** The beaker sat 2–3 mm above the bare glass dome with an air gap, so the Cherenkov light bends from 41.4° to 61.8° and only light from about the last 34 mm of the track reaches the photocathode.
 
 <img src="images/r7081_acceptance.png" width="70%">
 
-**Muon spectrum in water.** Full range (left) and zoomed to the fit range (right). Red: Crystal Ball + exponential background; black dashed: Crystal Ball only; green dotted: the background part of the red fit.
+**Muon spectrum in water.** Full range (top) and zoomed to the fit range (bottom). Red: Crystal Ball + exponential background; black dashed: Crystal Ball only; green dotted: the background part of the red fit.
 
-<img src="images/muon_spectrum_water_full.png" width="49%"> <img src="images/muon_spectrum_water_zoom.png" width="49%">
+<img src="images/muon_spectrum_water_full.png" width="100%">
+
+<img src="images/muon_spectrum_water_zoom.png" width="100%">
 
 ## Repository structure
 

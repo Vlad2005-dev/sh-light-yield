@@ -1,9 +1,9 @@
-\documentclass{article}
+%   Senior Honours project report, laid out with the School of Physics and Astronomy template.
+\documentclass[a4paper,12pt]{article}
+\usepackage{fullpage}
 \usepackage{graphicx}
 \usepackage{parskip}
 \setlength{\parskip}{6pt}
-\usepackage{geometry}
-\geometry{margin=1in}
 \usepackage{float}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{subcaption}
@@ -15,31 +15,62 @@
 \usepackage{siunitx}
 
 
-\title{Senior Honours Project -- Measuring the Light Yield of Water with a Wavelength Shifter for Neutrino Applications\\[4pt]
-\large Final report}
-\author{Vladimir Sheydorov}
-\date{December 2026}
-
 \usepackage{placeins}
 \begin{document}
+%
+%                       Title page (School of Physics and Astronomy template)
+%
+\pagestyle{empty}                       % No numbers on title page
 
-\maketitle
+\par\noindent\IfFileExists{PandA_crest.pdf}{\includegraphics[width=12cm]{PandA_crest.pdf}}{}
+
+\par\noindent
+\vspace*{1cm}
+\begin{center}
+        \Large\bf Senior Honours Project\\
+        \LARGE\bf Measuring the Light Yield of Water with a Wavelength Shifter for Neutrino Applications
+\end{center}
+\vspace*{0.5cm}
+\begin{center}
+        \bf Vladimir Sheydorov\\
+        December 2026
+\end{center}
+\vspace*{5mm}
 
 \begin{abstract}
-A Hamamatsu H1949-51 photomultiplier tube (PMT) assembly is characterised in the
-single-photoelectron (SPE) regime as the first stage of a measurement of the light yield
-of water with a wavelength shifter. A 467\,nm picosecond pulsed laser is attenuated until $\approx 95\%$ of
-triggers contain no pulse, and the digitised waveforms are analysed with a custom
-ROOT/C++ pulse-finding algorithm. The SPE charge spectra recorded between $-1800$ and $-2400$\,V
-are fitted with a Polya distribution, and the mean gains follow a power law
-$G = G_{2000}\,(|V|/2000\,\text{V})^{b}$ with $G_{2000} = (5.98 \pm 0.10)\times10^{6}$ and
-$b = 8.73 \pm 0.14$, corresponding to a dynode exponent $k \approx 0.73$ for the 12-stage
-multiplier. For the light yield measurements, with
-cosmic muons passing through 1\,L of water or 4-MU in water, a larger 10-inch hemispherical PMT,
-the Hamamatsu R7081-100-10, was also used. With the H1949-51 the muon spectra show no clear peak, while the R7081-100-10
-gives a clear muon peak at about 630 photoelectrons in water; adding 4-MU at 30--600\,ppm did not
-increase the light yield.
+This project tests whether the wavelength shifter 4-methylumbelliferone (4-MU) increases the light
+detected from cosmic muons crossing water. A Hamamatsu H1949-51 photomultiplier tube (PMT) was first
+calibrated with single photoelectrons from a pulsed laser: from $-1800$ to $-2400$\,V its gain
+follows $G = G_{2000}\,(|V|/2000\,\text{V})^{b}$ with $G_{2000} = (5.98 \pm 0.10)\times10^{6}$ and
+$b = 8.73 \pm 0.14$. With this PMT no muon peak was seen, so a 10-inch Hamamatsu R7081-100-10 was
+used, giving a clear peak at $630.4 \pm 1.2$ photoelectrons per muon in water. Adding 4-MU at
+30--600\,ppm changed this by $+6\%$, $+2\%$ and $-14\%$: 4-MU did not increase the light yield.
 \end{abstract}
+
+\vspace*{1cm}
+
+\subsubsection*{Declaration}
+
+\begin{quotation}
+  I declare that this project and report is my own work, with the use of AI tools described in the
+  AI Declaration.
+\end{quotation}
+
+\vspace*{1.5cm}
+Signature:\hspace*{8cm}Date:
+
+\vfill
+{\bf Supervisors:} Dr Deb Sankar Bhattacharya, Prof Matthew Needham
+\hfill
+10 Weeks
+\newpage
+%
+%                       End of title page
+%
+\pagestyle{plain}                       % Page numbers at bottom
+\setcounter{page}{1}                    % Set page number to 1
+\tableofcontents                        % Table of contents
+\newpage
 
 \section{Introduction}
 
@@ -874,17 +905,20 @@ beaker, a larger flat-faced PMT and a longer digitiser acquisition window, which
 collected in large water Cherenkov and water-based scintillator detectors such as Theia \cite{theia2020}.
 
 \section*{Contributions and Acknowledgements}
+\addcontentsline{toc}{section}{Contributions and Acknowledgements}
 I thank my supervisors, Dr Deb Sankar Bhattacharya and Prof Matthew Needham, for their guidance and
 support throughout the project, and Owen Shea, who built all the mechanical structures used in the
 experiment.
 
 \section*{AI Declaration}
+\addcontentsline{toc}{section}{AI Declaration}
 Claude (Anthropic) \cite{claude}, an AI assistant, was used to help make some of the diagrams in
 this report (Figures~\ref{fig:calibschem}, \ref{fig:acceptance} and~\ref{fig:dome}) and to help write
 and debug parts of the analysis code. All measurements were taken by the author, and all results
 and code were checked by the author.
 
 \clearpage
+\addcontentsline{toc}{section}{References}
 \bibliographystyle{unsrt}
 \bibliography{references}
 

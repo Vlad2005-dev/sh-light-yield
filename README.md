@@ -14,8 +14,6 @@ $$
 
 $N_\mathrm{pe}$ per muon is used as an estimate of the light yield, quoted per muon (and per unit track length) rather than per unit energy.
 
-![Calibration setup](images/calibration_setup.png)
-
 ## Main results
 
 - **PMT gain calibration.** A Hamamatsu H1949-51 PMT was calibrated with single photoelectrons from a picosecond laser (about 95% empty triggers, Polya fits by binned Poisson likelihood). From −1800 to −2400 V the gain follows
@@ -40,6 +38,10 @@ $N_\mathrm{pe}$ per muon is used as an estimate of the light yield, quoted per m
 ![Muon peak for each sample](images/light_yield_4mu.png)
 
 ## Figures
+
+**Calibration setup.** The C10196 laser light reaches the PMT through an optical fibre inside the light-tight tent. The laser's SYNCH output, delayed by 100 ns in the ORTEC 416A, triggers the CAEN DT5742 digitiser, which records the PMT signal.
+
+<img src="images/calibration_setup.png" width="80%">
 
 **A single-photoelectron pulse.** The median pulse at −2400 V. The shaded area between the baseline crossings is the charge, here $Q=4.10$ pC, i.e. $G=2.6\times10^{7}$.
 

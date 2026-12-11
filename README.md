@@ -41,10 +41,6 @@ $N_\mathrm{pe}$ per muon is used as an estimate of the light yield, quoted per m
 
 ## Figures
 
-**Calibration setup.** The C10196 laser light reaches the PMT through an optical fibre inside the light-tight tent. The laser's SYNCH output, delayed by 100 ns in the ORTEC 416A, triggers the CAEN DT5742 digitiser, which records the PMT signal.
-
-<img src="images/calibration_setup.png" width="80%">
-
 **A single-photoelectron pulse.** The median pulse at −2400 V. The shaded area between the baseline crossings is the charge, here $Q=4.10$ pC, i.e. $G=2.6\times10^{7}$.
 
 ![Single-photoelectron pulse](images/report_spe_pulse.png)
@@ -52,10 +48,6 @@ $N_\mathrm{pe}$ per muon is used as an estimate of the light yield, quoted per m
 **Gain calibration.** Polya mean gain against voltage with the power-law fit for H1949-51 PMT.
 
 <img src="images/gain_vs_hv.png" width="100%">
-
-**Acceptance of the 10-inch PMT.** The beaker sat 2–3 mm above the bare glass dome with an air gap, so the Cherenkov light bends from 41.4° to 61.8° and only light from about the last 34 mm of the track reaches the photocathode.
-
-<img src="images/r7081_acceptance.png" width="70%">
 
 **Muon spectrum in water.** Full range (top) and zoomed to the fit range (bottom). Red: Crystal Ball + exponential background; black dashed: Crystal Ball only; green dotted: the background part of the red fit.
 

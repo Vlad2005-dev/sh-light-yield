@@ -4,6 +4,8 @@ This repository contains the analysis code accompanying my Senior Honours projec
 
 The project was carried out at the School of Physics and Astronomy under the supervision of **Dr Deb Sankar Bhattacharya** and **Prof Matthew Needham**.
 
+📄 **The full report can be found here: [report/report.pdf](report/report.pdf)**
+
 Large neutrino detectors use water because it is cheap, safe and transparent, but its Cherenkov light is faint and mostly ultraviolet, where photomultiplier tubes (PMTs) are inefficient. The wavelength shifter **4-methylumbelliferone (4-MU)** absorbs this UV light and re-emits it in the blue. The central question is whether adding 4-MU increases the light detected from cosmic muons crossing 1 L of water.
 
 The charge of a PMT pulse is its area, and each photoelectron contributes on average the gain $G$ times the electron charge, so

@@ -106,12 +106,12 @@ python3 diagrams/summary_plots.py diagrams/pulse_2400V_event186424.csv images
 
 ## Research transparency
 
-- The 10-inch PMT was not optically coupled to the beaker, so the light yields are **relative** comparisons between samples, not absolute.
-- Uncertainties in the tables are statistical; the 2–3 mm air gap adds about ±3% to the acceptance height, common to all samples.
-- The simple acceptance model predicts 120–200 photoelectrons per muon, while about 630 were measured, so the absolute number is not well understood.
-- Claude (Anthropic) was used to help make some of the diagrams and to help write and debug parts of the analysis code.
+- The 10-inch PMT was not optically coupled to the beaker, so the light yields are relative, not absolute.
+- Uncertainties are statistical; the air gap adds about ±3% to the acceptance height for all samples.
+- The acceptance model predicts 120–200 photoelectrons per muon but about 630 were measured.
+- Claude (Anthropic) helped make some diagrams and write and debug parts of the code.
 
-The full method, results and discussion are in the [final report](report/report.pdf). It is an undergraduate project report, not a peer-reviewed publication.
+Full details are in the [final report](report/report.pdf), an undergraduate project report, not a peer-reviewed publication.
 
 ## Author
 

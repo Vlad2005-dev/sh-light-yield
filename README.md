@@ -27,14 +27,18 @@ The laser was dimmed until about 95% of triggers were empty, so almost every rec
 photoelectron. A custom ROOT/C++ code finds each pulse and integrates it: the **area of the pulse is its charge**,
 Q = (1/R) ∫ V dt with R = 60 Ω, and the gain is G = Q/e.
 
-<img src="images/spe_pulse.png" width="55%">
+<img src="images/report_spe_pulse.png" width="80%">
+
+*The median single-photoelectron pulse at −2400 V in the pulse viewer. Top: the full 204.8 ns record with the baseline (blue), the 5σ threshold (green) and the 85–115 ns time gate (yellow). Bottom: zoom on the pulse; the shaded area between the baseline crossings (dashed red) is the charge, here Q = 4.10 pC, i.e. G = 2.6 × 10⁷.*
 
 The SPE charge spectrum at each voltage was fitted with a Polya distribution (binned Poisson likelihood). The mean gain
 follows a power law in the supply voltage:
 
 **G = G₂₀₀₀ (|V| / 2000 V)<sup>b</sup>, with G₂₀₀₀ = (5.98 ± 0.10) × 10⁶ and b = 8.73 ± 0.14**
 
-<img src="images/gain_vs_voltage.png" width="60%">
+<img src="images/report_gain_spectra.png" width="49%"> <img src="images/report_gain_vs_hv.png" width="49%">
+
+*Left: gain spectra at each supply voltage, normalised to unit area. Right: Polya mean gain at each voltage (points) and the power-law fit (line).*
 
 The gain rises from 2.3 × 10⁶ at −1800 V to 2.9 × 10⁷ at −2400 V. With 12 dynode stages, b = kn gives k ≈ 0.73 per
 stage, in the 0.7–0.8 range expected for typical dynodes. Changing the start point of the Polya fits moves G₂₀₀₀ by
@@ -98,7 +102,7 @@ digitiser acquisition window.
 | | `cb_fit_charge.C` | Crystal Ball and Polya fits, with and without an exponential background, to the R7081 muon spectra |
 | | `npe.C` | SPE charge fit for the R7081 and photoelectron summary |
 | `diagrams/` | `calib_schematic.py`, `acceptance_schematic.py`, `dome_acceptance.py` | Setup diagrams and the ray trace of the Cherenkov light onto the R7081 dome |
-| | `summary_plots.py` | The summary plots in this README (gain, single pulse, 4-MU comparison) |
+| | `summary_plots.py` | The 4-MU comparison plot in this README (also draws poster versions of the gain and pulse plots) |
 | `report/` | `report.pdf`, `report.tex` | The final report and its LaTeX source |
 | `images/` | | Plots shown in this README |
 

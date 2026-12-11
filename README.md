@@ -33,9 +33,9 @@ $N_\mathrm{pe}$ per muon is used as an estimate of the light yield, quoted per m
 | Sample | $N_\mathrm{pe}$ per muon | per cm of acceptance height ($h=3.4$ cm) | per cm of liquid (13.2 cm) | vs water |
 |---|---|---|---|---|
 | Water | 630.4 ± 1.2 | 185.4 ± 0.4 | 47.8 ± 0.1 | – |
-| 30 ppm 4-MU | 667.9 ± 1.9 | 196.4 ± 0.6 | 50.6 ± 0.1 | +6% |
-| 100 ppm 4-MU | 641.5 ± 1.0 | 188.7 ± 0.3 | 48.6 ± 0.1 | +2% |
-| 600 ppm 4-MU | 543.2 ± 1.2 | 159.8 ± 0.4 | 41.2 ± 0.1 | −14% |
+| 30 ppm  4-MU | 667.9 ± 1.9 | 196.4 ± 0.6 | 50.6 ± 0.1 | +6% |
+| 100 ppm  4-MU | 641.5 ± 1.0 | 188.7 ± 0.3 | 48.6 ± 0.1 | +2% |
+| 600 ppm  4-MU | 543.2 ± 1.2 | 159.8 ± 0.4 | 41.2 ± 0.1 | −14% |
 
 ![Muon peak for each sample](images/light_yield_4mu_v2.png)
 

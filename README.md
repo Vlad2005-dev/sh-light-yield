@@ -1,115 +1,113 @@
-# Measuring the light yield of water with a wavelength shifter for neutrino applications
+# Light Yield of Water with a Wavelength Shifter
 
-Senior Honours project by Vladimir Sheydorov, School of Physics and Astronomy, University of Edinburgh (2026).
-Supervisors: Dr Deb Sankar Bhattacharya and Prof Matthew Needham.
+This repository contains the analysis code accompanying my Senior Honours project report, **“Measuring the Light Yield of Water with a Wavelength Shifter for Neutrino Applications”** (University of Edinburgh, December 2026).
 
-**[Read the final report (PDF)](report/report.pdf)**
+The project was carried out at the School of Physics and Astronomy under the supervision of **Dr Deb Sankar Bhattacharya** and **Prof Matthew Needham**.
 
-Large neutrino detectors use water because it is cheap, safe and transparent, but its Cherenkov light is faint
-and mostly ultraviolet, where photomultiplier tubes (PMTs) are inefficient. This project tested whether adding the
-wavelength shifter **4-methylumbelliferone (4-MU)**, which absorbs the UV light and re-emits it in the blue,
-increases the light detected from cosmic muons crossing 1 L of water.
+Large neutrino detectors use water because it is cheap, safe and transparent, but its Cherenkov light is faint and mostly ultraviolet, where photomultiplier tubes (PMTs) are inefficient. The wavelength shifter **4-methylumbelliferone (4-MU)** absorbs this UV light and re-emits it in the blue. The central question is whether adding 4-MU increases the light detected from cosmic muons crossing 1 L of water.
 
-The project has two parts:
+The charge of a PMT pulse is its area, and each photoelectron contributes on average the gain $G$ times the electron charge, so
 
-1. **PMT gain calibration**: single-photoelectron (SPE) calibration of a Hamamatsu H1949-51 PMT with a
-   Hamamatsu C10196 picosecond laser, at supply voltages from −1800 to −2400 V, read out with a CAEN DT5742 digitiser.
-2. **Light yield measurements**: cosmic-muon-triggered runs with pure water and 4-MU in water, read out first with
-   the H1949-51 and then with a 10-inch Hamamatsu R7081-100-10 PMT.
+$$
+Q=\frac{1}{R}\int V(t)\,\mathrm{d}t,\qquad N_\mathrm{pe}=\frac{Q}{G\,e}.
+$$
+
+$N_\mathrm{pe}$ per muon is used as an estimate of the light yield, quoted per muon (and per unit track length) rather than per unit energy.
+
+![Calibration setup](images/calibration_setup.png)
 
 ## Main results
 
-### 1. PMT gain calibration
+- **PMT gain calibration.** A Hamamatsu H1949-51 PMT was calibrated with single photoelectrons from a picosecond laser (about 95% empty triggers, Polya fits by binned Poisson likelihood). From −1800 to −2400 V the gain follows
 
-<img src="images/calibration_setup.png" width="70%">
+  $$G=G_{2000}\left(\frac{|V|}{2000\ \mathrm{V}}\right)^{b},\qquad G_{2000}=(5.98\pm0.10)\times10^{6},\quad b=8.73\pm0.14,$$
 
-The laser was dimmed until about 95% of triggers were empty, so almost every recorded pulse comes from a single
-photoelectron. A custom ROOT/C++ code finds each pulse and integrates it: the **area of the pulse is its charge**,
-Q = (1/R) ∫ V dt with R = 60 Ω, and the gain is G = Q/e.
+  with a 3–7% systematic on $G_{2000}$. For 12 dynodes this gives $k=b/12\approx0.73$ per stage.
 
-<img src="images/report_spe_pulse.png" width="80%">
+- **No muon peak with the small PMT.** With the H1949-51 only 0.05% of muon triggers gave more than 20 photoelectrons, so another detector was tried: a 10-inch Hamamatsu R7081-100-10.
 
-*The median single-photoelectron pulse at −2400 V in the pulse viewer. Top: the full 204.8 ns record with the baseline (blue), the 5σ threshold (green) and the 85–115 ns time gate (yellow). Bottom: zoom on the pulse; the shaded area between the baseline crossings (dashed red) is the charge, here Q = 4.10 pC, i.e. G = 2.6 × 10⁷.*
+- **Clear muon peak with the 10-inch PMT.** Every sample shows a peak, fitted with a Crystal Ball function plus an exponential background ($\chi^2/\mathrm{ndf}=1.01$–$1.14$). In water the peak is at $N_\mathrm{pe}=630.4\pm1.2$ per muon, or $185.4\pm0.4$ per cm of acceptance height.
 
-The SPE charge spectrum at each voltage was fitted with a Polya distribution (binned Poisson likelihood). The mean gain
-follows a power law in the supply voltage:
+- **4-MU did not increase the light yield.** Relative to water the peak changed by +6% (30 ppm), +2% (100 ppm) and −14% (600 ppm), far from the factor of about 2 reported in the literature. Likely reasons are saturation at about 1 ppm, beyond which extra 4-MU only re-absorbs light; the 204.8 ns digitiser acquisition window, which misses any later 4-MU emission; and foam and bubbles at 600 ppm.
 
-**G = G₂₀₀₀ (|V| / 2000 V)<sup>b</sup>, with G₂₀₀₀ = (5.98 ± 0.10) × 10⁶ and b = 8.73 ± 0.14**
-
-<img src="images/report_gain_spectra.png" width="49%"> <img src="images/report_gain_vs_hv.png" width="49%">
-
-*Left: gain spectra at each supply voltage, normalised to unit area. Right: Polya mean gain at each voltage (points) and the power-law fit (line).*
-
-The gain rises from 2.3 × 10⁶ at −1800 V to 2.9 × 10⁷ at −2400 V. With 12 dynode stages, b = kn gives k ≈ 0.73 per
-stage, in the 0.7–0.8 range expected for typical dynodes. Changing the start point of the Polya fits moves G₂₀₀₀ by
-3–7%, which is quoted as a systematic uncertainty.
-
-### 2. Light from cosmic muons
-
-Two scintillator paddles in coincidence select cosmic muons that cross the beaker, and the muons emit Cherenkov light
-as they travel faster than light in water. Each photoelectron adds the same average charge, so the pulse area grows in
-proportion to the number of photons detected: **N<sub>pe</sub> = Q / (G e)**. N<sub>pe</sub> per muon is an estimate of
-the light yield (it includes the PMT efficiencies and the acceptance), quoted per muon rather than per unit energy.
-
-With the small H1949-51 no muon peak was seen (only 0.05% of triggers above 20 photoelectrons), so another detector was
-tried: a 10-inch Hamamatsu R7081-100-10. Its curved photocathode sat 2–3 mm below the beaker with an air gap, so only
-light from about the last 34 mm of the muon track reaches it:
-
-<img src="images/r7081_acceptance.png" width="60%">
-
-With the R7081 every sample shows a clear muon peak, fitted with a Crystal Ball function plus an exponential
-background (χ²/ndf = 1.01–1.14):
-
-<img src="images/muon_spectrum_water_full.png" width="49%"> <img src="images/muon_spectrum_water_zoom.png" width="49%">
-
-*Photoelectrons per muon in water: full range (left) and zoomed in to the fit range (right). Red: Crystal Ball + exponential background; black dashed: Crystal Ball only; green dotted: the background part of the red fit.*
-
-### 3. Does 4-MU increase the light yield?
-
-<img src="images/light_yield_4mu.png" width="60%">
-
-| Sample | N<sub>pe</sub> per muon | per cm of acceptance height (h = 3.4 cm) | per cm of liquid (13.2 cm) | vs water |
+| Sample | $N_\mathrm{pe}$ per muon | per cm of acceptance height ($h=3.4$ cm) | per cm of liquid (13.2 cm) | vs water |
 |---|---|---|---|---|
 | Water | 630.4 ± 1.2 | 185.4 ± 0.4 | 47.8 ± 0.1 | – |
 | 30 ppm 4-MU | 667.9 ± 1.9 | 196.4 ± 0.6 | 50.6 ± 0.1 | +6% |
 | 100 ppm 4-MU | 641.5 ± 1.0 | 188.7 ± 0.3 | 48.6 ± 0.1 | +2% |
 | 600 ppm 4-MU | 543.2 ± 1.2 | 159.8 ± 0.4 | 41.2 ± 0.1 | −14% |
 
-**4-MU did not increase the light yield.** The changes of +6%, +2% and −14% are far from the factor of about 2 reported
-for 4-MU in water (Sweany et al., 2012), and the light decreases as more 4-MU is added. Likely reasons:
+![Muon peak for each sample](images/light_yield_4mu.png)
 
-- **Saturation:** Nyanda et al. (2025) find the light yield saturates at about 1 ppm, so every concentration used here
-  is above it. Beyond saturation, extra 4-MU only re-absorbs light and lowers the transparency of the solution.
-- **Acquisition window:** the digitiser records only 204.8 ns after each trigger, so 4-MU light emitted later than this
-  is never measured.
-- **Foam and bubbles** formed in the 600 ppm sample and scatter light.
+## Figures
 
-The beaker was not optically coupled to the R7081, so these are relative, not absolute, measurements.
+**A single-photoelectron pulse.** The median pulse at −2400 V. The shaded area between the baseline crossings is the charge, here $Q=4.10$ pC, i.e. $G=2.6\times10^{7}$.
 
-**Next steps:** optical coupling, a larger beaker and a larger flat-faced PMT, concentrations of 1–30 ppm, and a longer
-digitiser acquisition window.
+![Single-photoelectron pulse](images/report_spe_pulse.png)
 
-## Contents
+**Gain calibration.** Left: gain spectra at each supply voltage, normalised to unit area. Right: Polya mean gain against voltage with the power-law fit.
 
-| Folder | File | Purpose |
-|---|---|---|
-| `calibration/` | `pmt_events.C` | Main pulse-finding macro: reads the DT5742 waveforms, finds pulses in the time gate, computes baseline, height, charge, gain and 50% arrival time |
-| | `pulse_viewer.C` | Displays single waveforms with the found pulse, baseline and integration window |
-| | `extract_histograms.C` | Height, charge, gain, noise and baseline distributions |
-| | `extract_gain.C` | Polya fits (binned Poisson likelihood) to the gain spectra and power-law fit of gain against voltage |
-| | `extract_tts.C` | Arrival-time distributions |
-| `light_yield/` | `h1949_npe_nofit.C` | Photoelectron spectra of the H1949-51 muon runs |
-| | `cb_fit_charge.C` | Crystal Ball and Polya fits, with and without an exponential background, to the R7081 muon spectra |
-| | `npe.C` | SPE charge fit for the R7081 and photoelectron summary |
-| `diagrams/` | `calib_schematic.py`, `acceptance_schematic.py`, `dome_acceptance.py` | Setup diagrams and the ray trace of the Cherenkov light onto the R7081 dome |
-| | `summary_plots.py` | The 4-MU comparison plot in this README (also draws poster versions of the gain and pulse plots) |
-| `report/` | `report.pdf`, `report.tex` | The final report and its LaTeX source |
-| `images/` | | Plots shown in this README |
+<img src="images/report_gain_spectra.png" width="49%"> <img src="images/report_gain_vs_hv.png" width="49%">
 
-The ROOT macros run with ROOT 6, e.g. `root -l -b -q pmt_events.C`. The Python scripts need `numpy` and `matplotlib`.
-Raw data files (`.root`, `.dat`) are not included because of their size.
+**Acceptance of the 10-inch PMT.** The beaker sat 2–3 mm above the bare glass dome with an air gap, so the Cherenkov light bends from 41.4° to 61.8° and only light from about the last 34 mm of the track reaches the photocathode.
 
-## AI use
+<img src="images/r7081_acceptance.png" width="70%">
 
-Claude (Anthropic) was used to help make some of the diagrams and to help write and debug parts of the analysis code,
-as stated in the report's AI Declaration.
+**Muon spectrum in water.** Full range (left) and zoomed to the fit range (right). Red: Crystal Ball + exponential background; black dashed: Crystal Ball only; green dotted: the background part of the red fit.
+
+<img src="images/muon_spectrum_water_full.png" width="49%"> <img src="images/muon_spectrum_water_zoom.png" width="49%">
+
+## Repository structure
+
+```text
+├── calibration/    ROOT/C++ macros for the single-photoelectron gain calibration
+├── light_yield/    ROOT/C++ macros for the muon spectra and peak fits
+├── diagrams/       Python scripts for the setup diagrams, acceptance ray trace and summary plot
+├── images/         Figures shown in this README
+└── report/         Final report (PDF) and its LaTeX source
+```
+
+| File | Purpose |
+|---|---|
+| `calibration/pmt_events.C` | Main pulse finder: reads the DT5742 waveforms, finds pulses in the time gate, computes baseline, height, charge, gain and 50% arrival time |
+| `calibration/pulse_viewer.C` | Steps through single waveforms with the found pulse, baseline and integration window |
+| `calibration/extract_histograms.C` | Height, charge, gain, noise and baseline distributions |
+| `calibration/extract_gain.C` | Polya fits to the gain spectra and the power-law fit of gain against voltage |
+| `calibration/extract_tts.C` | Arrival-time distributions |
+| `light_yield/h1949_npe_nofit.C` | Photoelectron spectra of the H1949-51 muon runs |
+| `light_yield/cb_fit_charge.C` | Crystal Ball and Polya fits, with and without an exponential background, to the R7081 muon spectra |
+| `light_yield/npe.C` | Single-photoelectron charge of the R7081 and the photoelectron summary |
+| `diagrams/*.py` | Calibration and acceptance diagrams, the dome ray trace, and the 4-MU summary plot |
+
+## Reproduce the analysis
+
+The macros need ROOT 6, and the Python scripts need `numpy` and `matplotlib`. Raw data (`.dat` and `.root` files) are not included because of their size; each macro has its data path as a setting at the top.
+
+```bash
+# gain calibration
+root -l 'calibration/pmt_events.C("2400V.dat")'        # pulse finding for one run
+root -l calibration/extract_gain.C                     # Polya fits and gain against voltage
+
+# light yield
+cd light_yield
+root -l -b -q h1949_npe_nofit.C                        # H1949-51 muon spectra
+root -l -b -q 'cb_fit_charge.C(true)'                  # R7081 peak fits in photoelectrons
+
+# diagrams and summary plot
+python3 diagrams/dome_acceptance.py
+python3 diagrams/summary_plots.py diagrams/pulse_2400V_event186424.csv images
+```
+
+## Research transparency
+
+- The 10-inch PMT was not optically coupled to the beaker, so the light yields are **relative** comparisons between samples, not absolute values.
+- Uncertainties in the tables are statistical; the 2–3 mm air gap adds about ±3% to the acceptance height, common to all samples.
+- The simple acceptance model predicts 120–200 photoelectrons per muon, while about 630 were measured, so the absolute number is not well understood.
+- Claude (Anthropic) was used to help make some of the diagrams and to help write and debug parts of the analysis code, as stated in the report's AI Declaration.
+
+The full method, results and discussion are in the [final report](report/report.pdf). It is an undergraduate project report, not a peer-reviewed publication.
+
+## Author
+
+**Vladimir Sheydorov**  
+Physics, University of Edinburgh

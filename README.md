@@ -103,7 +103,7 @@ python3 diagrams/summary_plots.py diagrams/pulse_2400V_event186424.csv images
 - The acceptance model predicts 120–200 photoelectrons per muon but about 630 were measured.
 - Claude (Anthropic) helped make some diagrams and write and debug parts of the code.
 
-Full details are in the [final report](report/report.pdf), an undergraduate project report, not a peer-reviewed publication.
+Full details are in the [final report](report/report.pdf). This an undergraduate project report, not a peer-reviewed publication.
 
 ## Author
 

@@ -68,7 +68,7 @@ $N_\mathrm{pe}$ per muon is used as an estimate of the light yield, quoted per m
 ├── light_yield/    ROOT/C++ macros for the muon spectra and peak fits
 ├── diagrams/       Python scripts for the setup diagrams, acceptance ray trace and summary plot
 ├── images/         Figures shown in this README
-└── report/         Final report (PDF) and its LaTeX source
+└── report/         Final report (PDF)
 ```
 
 | File | Purpose |

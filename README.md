@@ -35,7 +35,7 @@ $N_\mathrm{pe}$ per muon is used as an estimate of the light yield, quoted per m
 | 100 ppm 4-MU | 641.5 ± 1.0 | 188.7 ± 0.3 | 48.6 ± 0.1 | +2% |
 | 600 ppm 4-MU | 543.2 ± 1.2 | 159.8 ± 0.4 | 41.2 ± 0.1 | −14% |
 
-![Muon peak for each sample](images/light_yield_4mu.png)
+![Muon peak for each sample](images/light_yield_4mu_v2.png)
 
 ## Figures
 

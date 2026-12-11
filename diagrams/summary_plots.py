@@ -22,15 +22,15 @@ ax.set_yscale('log'); ax.set_xlabel('|supply voltage| (V)'); ax.set_ylabel('gain
 ax.set_xlim(1750,2450); ax.legend(frameon=False,loc='upper left')
 fig.tight_layout(); fig.savefig(os.path.join(OUT,'gain_vs_voltage.png'),dpi=150,facecolor='white')
 # light yield
-lab=['water','30 ppm','100 ppm','600 ppm']; mu=np.array([630.368,667.878,641.548,543.242]); dm=np.array([1.225,1.926,0.969,1.229])
-fig,ax=plt.subplots(figsize=(7.4,5.4))
+lab=['pure\nwater','30','100','600']; mu=np.array([630.368,667.878,641.548,543.242]); dm=np.array([1.225,1.926,0.969,1.229])
+fig,ax=plt.subplots(figsize=(8.6,5.6))
 x=np.arange(4)
-ax.axhline(mu[0],color=grey,ls='--',lw=1.6,zorder=1); ax.text(3.45,mu[0]+6,'water',color=grey,ha='right',va='bottom',fontsize=19)
+ax.axhline(mu[0],color=grey,ls='--',lw=1.6,zorder=1); ax.text(1.5,mu[0]-7,'pure water level',color=grey,ha='center',va='top',fontsize=17)
 ax.errorbar(x,mu,dm,fmt='o',ms=13,color=navy,mec='white',mew=1.2,capsize=5,zorder=3)
 for xi,m in zip(x[1:],mu[1:]):
     r=100*(m/mu[0]-1); ax.text(xi+0.13,m,f'{r:+.0f}%'.replace('-','\u2212'),va='center',ha='left',fontsize=21,color=red if r<0 else navy,fontweight='bold')
 ax.set_xticks(x,lab); ax.set_xlim(-0.4,3.6); ax.set_ylim(500,700)
-ax.set_xlabel('sample (4-MU concentration)'); ax.set_ylabel('muon peak $N_\\mathrm{pe}$')
+ax.set_xlabel('4-MU concentration (ppm)'); ax.set_ylabel('muon peak $N_\\mathrm{pe}$')
 fig.tight_layout(); fig.savefig(os.path.join(OUT,'light_yield_4mu.png'),dpi=150,facecolor='white')
 # ---- single PMT pulse with the charge as shaded area
 d=np.loadtxt(DATA,delimiter=',',comments='#')

@@ -51,7 +51,7 @@ $N_\mathrm{pe}$ per muon is used as an estimate of the light yield, quoted per m
 
 **Gain calibration.** Left: gain spectra at each supply voltage, normalised to unit area. Right: Polya mean gain against voltage with the power-law fit.
 
-<img src="images/report_gain_spectra.png" width="49%"> <img src="images/report_gain_vs_hv.png" width="49%">
+<img src="images/gain_spectra.png" width="49%"> <img src="images/gain_vs_hv.png" width="49%">
 
 **Acceptance of the 10-inch PMT.** The beaker sat 2–3 mm above the bare glass dome with an air gap, so the Cherenkov light bends from 41.4° to 61.8° and only light from about the last 34 mm of the track reaches the photocathode.
 

@@ -56,7 +56,7 @@ light from about the last 34 mm of the muon track reaches it:
 With the R7081 every sample shows a clear muon peak, fitted with a Crystal Ball function plus an exponential
 background (χ²/ndf = 1.01–1.14):
 
-<img src="images/muon_spectrum_water.png" width="49%"> <img src="images/muon_spectrum_water_zoom.png" width="49%">
+<img src="images/muon_spectrum_water_full.png" width="49%"> <img src="images/muon_spectrum_water_zoom.png" width="49%">
 
 *Photoelectrons per muon in water: full range (left) and zoomed in to the fit range (right). Red: Crystal Ball + exponential background; black dashed: Crystal Ball only; green dotted: the background part of the red fit.*
 

@@ -26,7 +26,7 @@ $N_\mathrm{pe}$ per muon is used as an estimate of the light yield, quoted per m
 
 - **No muon peak with the small PMT.** With the H1949-51 only 0.05% of muon triggers gave more than 20 photoelectrons, so another detector was tried: a 10-inch Hamamatsu R7081-100-10.
 
-- **Clear muon peak with the 10-inch PMT.** Every sample shows a peak, fitted with a Crystal Ball function plus an exponential background ($\chi^2/\mathrm{ndf}=1.01$–$1.14$). In water the peak is at $N_\mathrm{pe}=630.4\pm1.2$ per muon, or $185.4\pm0.4$ per cm of acceptance height.
+- **Clear muon peak with the 10-inch PMT.** Every sample shows a peak, fitted with a Crystal Ball function plus an exponential background (χ²/ndf = 1.01–1.14). In water the peak is at $N_\mathrm{pe}=630.4\pm1.2$ per muon, or $185.4\pm0.4$ per cm of acceptance height.
 
 - **4-MU did not increase the light yield.** Relative to water the peak changed by +6% (30 ppm), +2% (100 ppm) and −14% (600 ppm), far from the factor of about 2 reported in the literature. Likely reasons are saturation at about 1 ppm, beyond which extra 4-MU only re-absorbs light; the 204.8 ns digitiser acquisition window, which misses any later 4-MU emission; and foam and bubbles at 600 ppm.
 

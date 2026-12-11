@@ -77,7 +77,7 @@ $N_\mathrm{pe}$ per muon is used as an estimate of the light yield, quoted per m
 | `light_yield/npe.C` | Single-photoelectron charge of the R7081 and the photoelectron summary |
 | `diagrams/*.py` | Calibration and acceptance diagrams, the dome ray trace, and the 4-MU summary plot |
 
-## Reproduce the analysis
+## How to run the code
 
 The macros need ROOT 6, and the Python scripts need `numpy` and `matplotlib`. Raw data (`.dat` and `.root` files) are not included because of their size; each macro has its data path as a setting at the top.
 

@@ -49,7 +49,7 @@ $N_\mathrm{pe}$ per muon is used as an estimate of the light yield, quoted per m
 
 ![Single-photoelectron pulse](images/report_spe_pulse.png)
 
-**Gain calibration.** Polya mean gain against voltage with the power-law fit.
+**Gain calibration.** Polya mean gain against voltage with the power-law fit for H1949-51 PMT.
 
 <img src="images/gain_vs_hv.png" width="100%">
 

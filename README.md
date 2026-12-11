@@ -110,4 +110,5 @@ The full method, results and discussion are in the [final report](report/report.
 ## Author
 
 **Vladimir Sheydorov**  
-Physics, University of Edinburgh
+Physics, University of Edinburgh  
+[LinkedIn](https://www.linkedin.com/in/vladimir-sheydorov-803100320)

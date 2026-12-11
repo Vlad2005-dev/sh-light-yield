@@ -41,7 +41,7 @@ $N_\mathrm{pe}$ per muon is used as an estimate of the light yield, quoted per m
 
 ## Figures
 
-**A single-photoelectron pulse.** The median pulse at −2400 V. The shaded area between the baseline crossings is the charge, here $Q=4.10$ pC, i.e. $G=2.6\times10^{7}$.
+**An example of a single-photoelectron pulse.** The shaded area between the baseline crossings is the charge, here $Q=4.10$ pC, i.e. $G=2.6\times10^{7}$.
 
 ![Single-photoelectron pulse](images/report_spe_pulse.png)
 
